@@ -26,9 +26,10 @@
 Programador full stack enfocado en crear **aplicaciones completas, funcionales y listas para producción de principio a fin**:
 
 * 🏢 **Plataformas SaaS & Gestión Operativa:** Creador de **StockFlow Pro**, plataforma completa para operadoras de telecomunicaciones y despliegues de fibra óptica (FTTH): backend en FastAPI, 27 módulos web protegidos por roles (RBAC), facturación fiscal adaptada a **Veri\*factu (RD 1007/2023)** y control automático de compras (EOQ).
-* 📱 **Desarrollo Móvil Nativo & Offline-First:** Desarrollo de aplicaciones Android fluidas y reactivas con **Kotlin** y **Jetpack Compose**, persistencia local con **Room DB** para trabajo en campo sin cobertura, biometría y escaneo de códigos.
-* 🔒 **Sistemas & Seguridad Práctica:** Desarrollo con mentalidad **Zero-Trust y Zero-Leak** (cero fugas de credenciales). Creador de **DevVault**, gestor de secretos con núcleo en **Rust (`vault-core`)**, derivación **Argon2id**, cifrado **XChaCha20-Poly1305 / AES-256-GCM**, canales seguros E2EE y limpieza de memoria con `zeroize`.
-* 🤖 **Automatización & Ecosistemas IA:** Integración de flujos de desarrollo asistido con agentes autónomos especializados (*backend, UI móvil, seguridad*) y herramientas conectadas mediante protocolos **MCP**.
+* ⏱️ **Control Horario & Trazabilidad Offline-First:** Creador de **Tickia**, plataforma de fichaje *offline-first* con encadenamiento criptográfico **SHA-256**, **2FA TOTP** y app móvil multiplataforma (**FastAPI, Kotlin Multiplatform, SQLite**), junto a apps Android nativas con **Kotlin**, **Jetpack Compose** y **Room DB**.
+* 🏭 **Ingeniería Web B2B & Compliance Internacional:** Desarrollo de plataformas a medida con **Astro**, **Tailwind CSS** y **FastAPI**, como **M&R Representaciones Industriales** (Ecuador): cotizador técnico con planos CAD (`DWG, DXF, STEP, PDF`), validación **SRI** y cumplimiento **LOPDP Ecuador** (RAT Art. 47 y ARCOP), además de motores de búsqueda documental (**BiblioNotFound** con **SQLite FTS5**).
+* 🔒 **Sistemas, Ciberseguridad & Red Team:** Creador de **DevVault**, gestor de secretos en **Rust (`vault-core`)** con **Argon2id**, **XChaCha20-Poly1305 / AES-256-GCM** y `zeroize`, y de **ArgusSec**, plataforma de auditoría técnica y **Red Team** con verificación diferencial anti-falsos positivos (**Nuclei + Playwright**), VPN Kill-Switch y **Argos IA** bajo arquitectura **Zero-Trust / Zero-Leak**.
+* 🤖 **Automatización & Ecosistemas IA:** Integración de flujos de desarrollo asistido con agentes autónomos especializados (*backend, UI móvil, diseño, seguridad*) y herramientas conectadas mediante protocolos **MCP**.
 
 ---
 
@@ -57,14 +58,15 @@ Programador full stack enfocado en crear **aplicaciones completas, funcionales y
 ### 🛠️ Tecnologías & Stack Principal
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,fastapi,kotlin,androidstudio,rust,postgres,supabase,docker,git" alt="Tech Stack" />
+  <img src="https://skillicons.dev/icons?i=python,fastapi,kotlin,androidstudio,rust,astro,tailwind,postgres,supabase,docker,git" alt="Tech Stack" />
 </p>
 
 | Área | Tecnologías Clave | Enfoque Principal |
 | :--- | :--- | :--- |
 | **Backend & Base de Datos** | `Python 3.12` · `FastAPI` · `PostgreSQL / Supabase` | APIs REST asíncronas, autenticación JWT y persistencia relacional con RLS |
-| **Móvil Android** | `Kotlin` · `Jetpack Compose` · `Room DB` | Aplicaciones nativas de campo, diseño reactivo y sincronización offline-first |
-| **Sistemas & Seguridad** | `Rust` · `Argon2id` · `Cifrado E2EE (XChaCha20 / AES)` | Núcleo de alta seguridad para gestión de credenciales y canales cifrados |
+| **Web B2B & Frontend** | `Astro` · `Tailwind CSS` · `TypeScript` | Portales corporativos B2B de alto rendimiento, SEO y cotizadores técnicos CAD |
+| **Móvil Android & KMP** | `Kotlin` · `Jetpack Compose` · `Kotlin Multiplatform` · `Room DB` | Aplicaciones nativas de campo, diseño reactivo y sincronización offline-first |
+| **Sistemas & Ciberseguridad** | `Rust` · `Argon2id` · `E2EE` · `Nuclei` · `Playwright` | Bóvedas criptográficas y auditoría Red Team con verificación anti-falsos positivos |
 | **Control & Despliegue** | `Docker` · `Git` · `GitHub` | Contenedores de servicios, control de versiones y despliegue |
 
 ---
@@ -101,7 +103,44 @@ Rust  ·  Kotlin Multiplatform  ·  Compose Multiplatform  ·  Argon2id  ·  XCh
 
 ---
 
-#### 🤖 3. Automatización con Agentes & Herramientas MCP
+#### ⏱️ 3. Tickia — Control Horario Offline-First & Trazabilidad
+> **Plataforma de Registro Horario Inmutable con Encadenamiento SHA-256 y 2FA TOTP.**
+
+* **Integridad Criptográfica:** Registro de fichajes con encadenamiento `SHA-256` y autenticación reforzada `2FA TOTP`.
+* **Arquitectura Offline-First:** Sincronización resiliente entre app móvil en **Kotlin Multiplatform**, backend **FastAPI** y almacenamiento **SQLite**.
+
+```
+FastAPI  ·  Kotlin Multiplatform  ·  SQLite  ·  SHA-256  ·  2FA TOTP
+```
+
+---
+
+#### 🏭 4. [M&R Representaciones Industriales](https://github.com/SpinosaDev/m-r-representacionesindustriales) — Web B2B, Cotizador CAD & Seguridad Enterprise
+> **Plataforma Web Industrial de Nueva Generación en el Mercado Ecuatoriano — Arquitectura Desacoplada y Endurecimiento Criptográfico.**
+
+* **Arquitectura Moderna poco común en el sector industrial local:** Frontend SSG ultrarrápido (**Astro + Tailwind CSS**) desacoplado de una API asíncrona en **FastAPI + PostgreSQL 16**, con planos vectoriales CAD en SVG, catálogo bilingüe (ES/EN) y normativas ecuatorianas/internacionales (`NEC-SE-AC`, `RTE INEN 040`, `AWS D1.1/D1.8`, `ASME VIII/IX`, `API 650`, `NFPA 13/99`).
+* **Seguridad de Nivel Enterprise:** Autenticación JWT en cookies `HttpOnly`/`SameSite=Strict`, hashing **Argon2id**, cabeceras **CSP / HSTS**, sanitización XSS y carga segura de planos (`DWG, DXF, STEP, PDF`) verificados por **Magic Bytes + SHA-256**.
+* **Compliance & Panel SuperAdmin:** Validación fiscal **SRI (RUC/Cédula)**, seguimiento de cotizaciones por Folio + PIN, visor CAD, auditoría **LOPDP Ecuador** (RAT Art. 47 y trámites ARCOP) y gestión RBAC.
+
+```
+Astro SSG  ·  Tailwind CSS  ·  FastAPI  ·  PostgreSQL 16  ·  Argon2id  ·  LOPDP Ecuador  ·  SRI
+```
+
+---
+
+#### 🛡️ 5. ArgusSec — Auditoría Técnica & Red Team Lab
+> **Plataforma de Ciberseguridad, Postura Corporativa y Verificación Diferencial.**
+
+* **Verificación Real Anti-Falsos Positivos:** Descubrimiento dinámico con **Playwright**, perfiles **Nuclei**, control diferencial negativo/positivo y filtrado de WAFs para evitar falsos positivos.
+* **Gobernanza & IA Híbrida:** Reglas de Compromiso (RoE), VPN Kill-Switch, llave física *Air-Gapped* y **Argos IA** (Gemini / Ollama) con sanitización *Zero-Leak*.
+
+```
+FastAPI  ·  Playwright  ·  Nuclei  ·  Argos IA  ·  Zero-Leak Sanitizer
+```
+
+---
+
+#### 🤖 6. Automatización con Agentes & Herramientas MCP
 > **Flujos de Trabajo Autónomos para Acelerar el Desarrollo.**
 
 * Uso y orquestación de agentes especializados para tareas concretas:
